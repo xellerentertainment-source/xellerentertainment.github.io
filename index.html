@@ -202,6 +202,81 @@
             margin: auto 0;
         }
 
+        /* Music Page */
+        #music.active {
+            display: flex !important;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .music-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 60px;
+            max-width: 1200px;
+            width: 90%;
+            padding: 20px;
+        }
+
+        .album-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            max-width: 400px;
+        }
+
+        .album-cover-link {
+            display: block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .album-cover-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
+        }
+
+        .album-cover {
+            width: 100%;
+            height: auto;
+            max-width: 400px;
+            display: block;
+        }
+
+        .album-title {
+            font-family: 'OCR A Extended', monospace;
+            font-size: 18px;
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            color: white;
+        }
+
+        .coming-soon-album {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            max-width: 400px;
+            opacity: 0.6;
+        }
+
+        .coming-soon-cover {
+            width: 100%;
+            height: auto;
+            max-width: 400px;
+            aspect-ratio: 1/1;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'OCR A Extended', monospace;
+            font-size: 24px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
         /* Custom Button Style */
         .custom-button {
             font-family: 'OCR A Extended', monospace;
@@ -291,7 +366,59 @@
             justify-content: center;
             align-items: center;
             width: 100%;
-            gap: 20px;
+            gap: 30px;
+        }
+
+        .download-title {
+            font-size: 32px;
+            font-family: 'OCR A Extended', monospace;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .download-subtitle {
+            font-size: 20px;
+            font-family: 'OCR A Extended', monospace;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .download-button {
+            font-family: 'OCR A Extended', monospace;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            border: 2px solid white;
+            padding: 20px 40px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .download-button:hover {
+            transform: scale(1.1);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        .download-button:active {
+            transform: scale(0.95);
+            animation: button-click 0.3s ease;
         }
 
         .countdown-title {
@@ -314,6 +441,19 @@
             opacity: 0.7;
             letter-spacing: 10px;
             margin-left: 5px;
+        }
+
+        /* Hide download content initially, show when countdown finishes */
+        .download-content.countdown-active .download-title,
+        .download-content.countdown-active .download-subtitle,
+        .download-content.countdown-active .download-buttons {
+            display: none;
+        }
+
+        .download-content.countdown-finished .countdown-title,
+        .download-content.countdown-finished .countdown-timer,
+        .download-content.countdown-finished .countdown-labels {
+            display: none;
         }
 
         .ellipsis {
@@ -472,6 +612,24 @@
                 height: 100%;
             }
 
+            .download-title {
+                font-size: 24px;
+                padding: 0 20px;
+            }
+
+            .download-subtitle {
+                font-size: 16px;
+            }
+
+            .download-buttons {
+                gap: 20px;
+            }
+
+            .download-button {
+                font-size: 16px;
+                padding: 15px 30px;
+            }
+
             .countdown-timer {
                 font-size: 32px;
             }
@@ -483,6 +641,19 @@
             .countdown-labels {
                 font-size: 12px;
                 letter-spacing: 8px;
+            }
+
+            .music-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .album-cover {
+                max-width: 300px;
+            }
+
+            .coming-soon-cover {
+                max-width: 300px;
             }
         }
 
@@ -507,6 +678,24 @@
                 grid-template-columns: 1fr;
             }
 
+            .download-title {
+                font-size: 20px;
+            }
+
+            .download-subtitle {
+                font-size: 14px;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .download-button {
+                font-size: 14px;
+                padding: 12px 25px;
+            }
+
             .countdown-timer {
                 font-size: 24px;
             }
@@ -518,6 +707,18 @@
             .countdown-labels {
                 font-size: 10px;
                 letter-spacing: 6px;
+            }
+
+            .album-cover {
+                max-width: 250px;
+            }
+
+            .coming-soon-cover {
+                max-width: 250px;
+            }
+
+            .album-title {
+                font-size: 14px;
             }
         }
 
@@ -540,6 +741,7 @@
         <ul>
             <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
             <li><a href="#" class="nav-link" data-page="teasers">Teasers</a></li>
+            <li><a href="#" class="nav-link" data-page="music">Music</a></li>
             <li><a href="#" class="nav-link" data-page="download">Download</a></li>
         </ul>
     </div>
@@ -556,6 +758,7 @@
         <!-- Home Page -->
         <div class="page active" id="home">
             <div class="teaser-button-container">
+                <button id="watchAddress" class="custom-button">Watch Address</button>
                 <button id="watchTrailer" class="custom-button">Watch Trailer</button>
                 <button id="watchTeaser" class="custom-button">Watch Teaser</button>
             </div>
@@ -588,9 +791,31 @@
             </div>
         </div>
         
+        <!-- Music Page -->
+        <div class="page" id="music">
+            <div class="music-container">
+                <div class="album-item">
+                    <a href="https://band.link/HVQPV" target="_blank" rel="noopener noreferrer" class="album-cover-link">
+                        <img src="fnavost.png" alt="Original Soundtrack - Volume 1" class="album-cover">
+                    </a>
+                    <div class="album-title">Original Soundtrack - Volume 1</div>
+                </div>
+                <div class="coming-soon-album">
+                    <div class="coming-soon-cover">COMING SOON</div>
+                    <div class="album-title">Original Soundtrack - Volume 2</div>
+                </div>
+            </div>
+        </div>
+        
         <!-- Download Page -->
         <div class="page" id="download">
-            <div class="download-content">
+            <div class="download-content countdown-active" id="downloadContent">
+                <div class="download-title">Five Nights at Vitya's: Chapter 1</div>
+                <div class="download-subtitle" id="downloadSubtitle">PC Release</div>
+                <div class="download-buttons">
+                    <a href="https://drive.google.com/file/d/1p46H9gMYjLv3VBk5mTi6yLneOuMfmAoY/view?usp=sharing" class="download-button" id="mirror1">Mirror 1</a>
+                    <a href="https://www.dropbox.com/scl/fi/td9kn9hmd6ud9ec0uh633/setup.exe?rlkey=9ttnfgv8h9uq1p95x2wi1s63o&st=xqx23rjm&dl=0" class="download-button" id="mirror2">Mirror 2</a>
+                </div>
                 <div class="countdown-title">COMING SOON</div>
                 <div class="countdown-timer" id="countdownTimer">00:00:00:00</div>
                 <div class="countdown-labels">DAYS  HRS  MIN  SEC</div>
@@ -614,6 +839,14 @@
         <button class="close-button" id="closeTrailer">✕</button>
     </div>
 
+    <!-- Address Modal -->
+    <div class="video-modal" id="addressModal">
+        <div class="video-container" id="addressContainer">
+            <!-- The iframe will be created dynamically by JavaScript -->
+        </div>
+        <button class="close-button" id="closeAddress">✕</button>
+    </div>
+
     <!-- Image Modal -->
     <div class="image-modal" id="imageModal">
         <div class="image-container">
@@ -629,24 +862,40 @@
                 en: {
                     home: 'Home',
                     teasers: 'Teasers',
+                    music: 'Music',
                     download: 'Download',
                     watchTrailer: 'Watch Trailer',
                     watchTeaser: 'Watch Teaser',
+                    watchAddress: 'Watch Address',
                     closeTrailer: 'Close Trailer',
                     closeTeaser: 'Close Teaser',
+                    closeAddress: 'Close Address',
                     comingSoon: 'COMING SOON',
-                    timeLabels: 'DAYS  HRS  MIN  SEC'
+                    timeLabels: 'DAYS  HRS  MIN  SEC',
+                    volumeOne: 'Original Soundtrack - Volume 1',
+                    volumeTwo: 'Original Soundtrack - Volume 2',
+                    pcRelease: 'PC Release',
+                    mirror1: 'Mirror 1',
+                    mirror2: 'Mirror 2'
                 },
                 ru: {
                     home: 'Главная',
                     teasers: 'Тизеры',
+                    music: 'Музыка',
                     download: 'Скачать',
                     watchTrailer: 'Смотреть трейлер',
                     watchTeaser: 'Смотреть тизер',
+                    watchAddress: 'Смотреть обращение',
                     closeTrailer: 'Закрыть трейлер',
                     closeTeaser: 'Закрыть тизер',
+                    closeAddress: 'Закрыть обращение',
                     comingSoon: 'СКОРО',
-                    timeLabels: 'ДНИ  ЧАС  МИН  СЕК'
+                    timeLabels: 'ДНИ  ЧАС  МИН  СЕК',
+                    volumeOne: 'Оригинальный саундтрек - Том 1',
+                    volumeTwo: 'Оригинальный саундтрек - Том 2',
+                    pcRelease: 'Релиз на ПК',
+                    mirror1: 'Зеркало 1',
+                    mirror2: 'Зеркало 2'
                 }
             };
             
@@ -660,15 +909,30 @@
                 // Navigation links
                 document.querySelector('.nav-link[data-page="home"]').textContent = t.home;
                 document.querySelector('.nav-link[data-page="teasers"]').textContent = t.teasers;
+                document.querySelector('.nav-link[data-page="music"]').textContent = t.music;
                 document.querySelector('.nav-link[data-page="download"]').textContent = t.download;
                 
                 // Buttons
                 document.getElementById('watchTrailer').textContent = t.watchTrailer;
                 document.getElementById('watchTeaser').textContent = t.watchTeaser;
+                document.getElementById('watchAddress').textContent = t.watchAddress;
                 
                 // Countdown
                 document.querySelector('.countdown-title').textContent = t.comingSoon;
                 document.querySelector('.countdown-labels').textContent = t.timeLabels;
+                
+                // Music page
+                const volumeOneTitle = document.querySelector('.album-item .album-title');
+                const volumeTwoTitle = document.querySelector('.coming-soon-album .album-title');
+                const comingSoonCover = document.querySelector('.coming-soon-cover');
+                if (volumeOneTitle) volumeOneTitle.textContent = t.volumeOne;
+                if (volumeTwoTitle) volumeTwoTitle.textContent = t.volumeTwo;
+                if (comingSoonCover) comingSoonCover.textContent = t.comingSoon;
+                
+                // Download page
+                document.getElementById('downloadSubtitle').textContent = t.pcRelease;
+                document.getElementById('mirror1').textContent = t.mirror1;
+                document.getElementById('mirror2').textContent = t.mirror2;
             }
             
             applyTranslations();
@@ -686,6 +950,10 @@
             const closeTrailerButton = document.getElementById('closeTrailer');
             const watchTrailerButton = document.getElementById('watchTrailer');
             const trailerContainer = document.getElementById('trailerContainer');
+            const addressModal = document.getElementById('addressModal');
+            const closeAddressButton = document.getElementById('closeAddress');
+            const watchAddressButton = document.getElementById('watchAddress');
+            const addressContainer = document.getElementById('addressContainer');
             const imageModal = document.getElementById('imageModal');
             const modalImage = document.getElementById('modalImage');
             const closeImageButton = document.getElementById('closeImage');
@@ -706,14 +974,16 @@
             // YouTube video IDs
             const youtubeVideoId = "0E8CW_D1tOQ"; // Teaser
             const trailerVideoId = "RTzR_6xiSZY"; // Trailer
+            const addressVideoId = "YfiMPEf3abM"; // Address (Обращение)
             
             // Initially hide the modals
             videoModal.style.display = 'none';
+            trailerModal.style.display = 'none';
             
-            // Show trailer modal by default
-            trailerModal.style.display = 'flex';
-            createTrailerIframe();
-            watchTrailerButton.textContent = t.closeTrailer;
+            // Show address modal by default
+            addressModal.style.display = 'flex';
+            createAddressIframe();
+            watchAddressButton.textContent = t.closeAddress;
             
             // Function to create a new YouTube iframe for teaser
             function createVideoIframe() {
@@ -749,6 +1019,23 @@
                 trailerContainer.appendChild(iframe);
             }
             
+            // Function to create a new YouTube iframe for address
+            function createAddressIframe() {
+                // Clear any existing content
+                addressContainer.innerHTML = '';
+                
+                // Create a new iframe element
+                const iframe = document.createElement('iframe');
+                iframe.className = 'video-iframe';
+                iframe.src = `https://www.youtube.com/embed/${addressVideoId}?autoplay=1`;
+                iframe.title = "YouTube video player";
+                iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+                iframe.allowFullscreen = true;
+                
+                // Append the iframe to the container
+                addressContainer.appendChild(iframe);
+            }
+            
             // Function to completely remove the teaser iframe
             function removeVideoIframe() {
                 videoContainer.innerHTML = '';
@@ -757,6 +1044,11 @@
             // Function to completely remove the trailer iframe
             function removeTrailerIframe() {
                 trailerContainer.innerHTML = '';
+            }
+            
+            // Function to completely remove the address iframe
+            function removeAddressIframe() {
+                addressContainer.innerHTML = '';
             }
             
             // Watch Teaser button click
@@ -789,6 +1081,21 @@
                 }
             });
             
+            // Watch Address button click
+            watchAddressButton.addEventListener('click', function() {
+                if (addressModal.style.display === 'none' || addressModal.style.display === '') {
+                    // Create new iframe and open the modal
+                    createAddressIframe();
+                    addressModal.style.display = 'flex';
+                    watchAddressButton.textContent = t.closeAddress;
+                } else {
+                    // Remove iframe and close the modal
+                    removeAddressIframe();
+                    addressModal.style.display = 'none';
+                    watchAddressButton.textContent = t.watchAddress;
+                }
+            });
+            
             // Close video modal
             closeVideoButton.addEventListener('click', function() {
                 removeVideoIframe();
@@ -801,6 +1108,13 @@
                 removeTrailerIframe();
                 trailerModal.style.display = 'none';
                 watchTrailerButton.textContent = t.watchTrailer;
+            });
+            
+            // Close address modal
+            closeAddressButton.addEventListener('click', function() {
+                removeAddressIframe();
+                addressModal.style.display = 'none';
+                watchAddressButton.textContent = t.watchAddress;
             });
             
             // Close video modal on background click
@@ -818,6 +1132,15 @@
                     removeTrailerIframe();
                     trailerModal.style.display = 'none';
                     watchTrailerButton.textContent = t.watchTrailer;
+                }
+            });
+            
+            // Close address modal on background click
+            addressModal.addEventListener('click', function(e) {
+                if (e.target === addressModal) {
+                    removeAddressIframe();
+                    addressModal.style.display = 'none';
+                    watchAddressButton.textContent = t.watchAddress;
                 }
             });
             
@@ -843,7 +1166,7 @@
             });
             
             // Page order for determining transition direction
-            const pageOrder = ['home', 'teasers', 'download'];
+            const pageOrder = ['home', 'teasers', 'music', 'download'];
             let currentPageIndex = 0;
             let activeTransitionTimeout = null;
             let activeCleanupTimeout = null;
@@ -961,6 +1284,11 @@
                             removeTrailerIframe();
                             trailerModal.style.display = 'none';
                             watchTrailerButton.textContent = t.watchTrailer;
+                        }
+                        if (addressModal.style.display === 'flex') {
+                            removeAddressIframe();
+                            addressModal.style.display = 'none';
+                            watchAddressButton.textContent = t.watchAddress;
                         }
                     }
                 });
@@ -1127,6 +1455,8 @@
                 const targetDate = new Date('2026-08-31T00:00:00+03:00');
                 const now = new Date();
                 const difference = targetDate - now;
+                
+                const downloadContent = document.getElementById('downloadContent');
 
                 if (difference > 0) {
                     const days = Math.floor(difference / (1000 * 60 * 60 * 24));
@@ -1142,8 +1472,15 @@
 
                     document.getElementById('countdownTimer').textContent = 
                         `${formattedDays}:${formattedHours}:${formattedMinutes}:${formattedSeconds}`;
+                    
+                    // Keep countdown active
+                    downloadContent.classList.add('countdown-active');
+                    downloadContent.classList.remove('countdown-finished');
                 } else {
+                    // Countdown finished, show download buttons
                     document.getElementById('countdownTimer').textContent = '00:00:00:00';
+                    downloadContent.classList.remove('countdown-active');
+                    downloadContent.classList.add('countdown-finished');
                 }
             }
 
