@@ -1114,16 +1114,17 @@
                         const toggle = document.getElementById('changelogToggle');
                         changelog.textContent = data.changelog;
                         
-                        // Force reflow and check if content exceeds 3 lines
-                        requestAnimationFrame(() => {
-                            const lineHeight = parseFloat(window.getComputedStyle(changelog).lineHeight);
-                            const maxHeight = lineHeight * 3;
+                        // Check if content has more than 3 lines
+                        setTimeout(() => {
+                            // Count number of lines by splitting on newlines
+                            const lines = data.changelog.split('\n').length;
                             
-                            if (changelog.scrollHeight > maxHeight) {
+                            // Show button if more than 3 lines
+                            if (lines > 3 || changelog.scrollHeight > changelog.clientHeight + 5) {
                                 toggle.textContent = t.showMore;
                                 toggle.style.display = 'block';
                             }
-                        });
+                        }, 50);
                     }
                 })
                 .catch(err => console.log('Version info not available'));
