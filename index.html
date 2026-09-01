@@ -484,11 +484,15 @@
             margin-top: 5px;
             max-width: 500px;
             white-space: pre-line;
+            line-height: 1.4;
         }
 
         .changelog.collapsed {
-            max-height: 3.5em;
+            max-height: 4.2em;
             overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
         }
 
         .changelog-toggle {
@@ -1109,14 +1113,17 @@
                         const changelog = document.getElementById('changelog');
                         const toggle = document.getElementById('changelogToggle');
                         changelog.textContent = data.changelog;
-                        toggle.textContent = t.showMore;
                         
-                        // Check after a short delay to ensure CSS is applied
-                        setTimeout(() => {
-                            if (changelog.scrollHeight > changelog.clientHeight) {
+                        // Force reflow and check if content exceeds 3 lines
+                        requestAnimationFrame(() => {
+                            const lineHeight = parseFloat(window.getComputedStyle(changelog).lineHeight);
+                            const maxHeight = lineHeight * 3;
+                            
+                            if (changelog.scrollHeight > maxHeight) {
+                                toggle.textContent = t.showMore;
                                 toggle.style.display = 'block';
                             }
-                        }, 100);
+                        });
                     }
                 })
                 .catch(err => console.log('Version info not available'));
