@@ -1110,9 +1110,13 @@
                         const toggle = document.getElementById('changelogToggle');
                         changelog.textContent = data.changelog;
                         toggle.textContent = t.showMore;
-                        if (changelog.scrollHeight > changelog.offsetHeight) {
-                            toggle.style.display = 'block';
-                        }
+                        
+                        // Check after a short delay to ensure CSS is applied
+                        setTimeout(() => {
+                            if (changelog.scrollHeight > changelog.clientHeight) {
+                                toggle.style.display = 'block';
+                            }
+                        }, 100);
                     }
                 })
                 .catch(err => console.log('Version info not available'));
