@@ -486,6 +486,28 @@
             white-space: pre-line;
         }
 
+        .changelog.collapsed {
+            max-height: 3.5em;
+            overflow: hidden;
+        }
+
+        .changelog-toggle {
+            font-family: 'OCR A Extended', monospace;
+            font-size: 12px;
+            color: white;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+            opacity: 0.6;
+            padding: 2px 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .changelog-toggle:hover {
+            opacity: 1;
+        }
+
         /* Bug Reports Page */
         .bugreports-content {
             display: flex;
@@ -918,11 +940,12 @@
                 <div class="download-subtitle" id="downloadSubtitle">PC Release</div>
                 <div class="version-info" id="versionInfo">
                     <div class="version-label"><span id="versionLabel">Version</span>: <span id="versionNumber">--</span></div>
-                    <div class="changelog" id="changelog"></div>
+                    <div class="changelog collapsed" id="changelog"></div>
+                    <button class="changelog-toggle" id="changelogToggle" style="display:none"></button>
                 </div>
                 <div class="download-buttons">
-                    <a href="https://drive.google.com/file/d/10L1zOWx1QxSvzxijXf0xUk_tobQfELZq/view?usp=sharing" class="download-button" id="mirror1">Google Drive</a>
-                    <a href="https://www.dropbox.com/scl/fi/8eiqv5zu2sn0sphxnn9y3/setup-26.2.exe?rlkey=a7x6hkfixu26f8fjwsdznhebl&st=10iidk90&dl=0" class="download-button" id="mirror2">Dropbox</a>
+                    <a href="https://drive.google.com/file/d/1ZpL_5fFfa3YACaTqq_VWj6bnE9NYIn7H/view?usp=sharing" class="download-button" id="mirror1">Google Drive</a>
+                    <a href="https://www.dropbox.com/scl/fi/q0tjj0kvs4oiuwk4q7tae/setup-26.3.exe?rlkey=jjeg5762gc53xki4sv3uzzkye&st=f1eyykaz&dl=0" class="download-button" id="mirror2">Dropbox</a>
                 </div>
                 <div class="countdown-title">COMING SOON</div>
                 <div class="countdown-timer" id="countdownTimer">00:00:00:00</div>
@@ -998,7 +1021,9 @@
                     bugReportsTitle: 'Bug Reports',
                     bugReportsSubtitle: 'Found a bug? Let us know!',
                     submitBugReport: 'Submit Bug Report',
-                    version: 'Version'
+                    version: 'Version',
+                    showMore: 'Show more',
+                    showLess: 'Show less'
                 },
                 ru: {
                     home: 'Главная',
@@ -1022,7 +1047,9 @@
                     bugReportsTitle: 'Сообщения об ошибках',
                     bugReportsSubtitle: 'Нашли баг? Сообщите нам!',
                     submitBugReport: 'Сообщить об ошибке',
-                    version: 'Версия'
+                    version: 'Версия',
+                    showMore: 'Показать полностью',
+                    showLess: 'Свернуть'
                 }
             };
             
@@ -1079,10 +1106,23 @@
                 .then(data => {
                     document.getElementById('versionNumber').textContent = data.version;
                     if (data.changelog) {
-                        document.getElementById('changelog').textContent = data.changelog;
+                        const changelog = document.getElementById('changelog');
+                        const toggle = document.getElementById('changelogToggle');
+                        changelog.textContent = data.changelog;
+                        toggle.textContent = t.showMore;
+                        if (changelog.scrollHeight > changelog.offsetHeight) {
+                            toggle.style.display = 'block';
+                        }
                     }
                 })
                 .catch(err => console.log('Version info not available'));
+            
+            // Changelog toggle
+            document.getElementById('changelogToggle').addEventListener('click', function() {
+                const changelog = document.getElementById('changelog');
+                const isCollapsed = changelog.classList.toggle('collapsed');
+                this.textContent = isCollapsed ? t.showMore : t.showLess;
+            });
             
             // Navigation functionality
             const navLinks = document.querySelectorAll('.nav-link');
