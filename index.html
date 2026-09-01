@@ -485,6 +485,8 @@
             max-width: 500px;
             white-space: pre-line;
             line-height: 1.4;
+            text-align: left;
+            transition: max-height 0.5s ease;
         }
 
         .changelog.collapsed {
@@ -493,6 +495,13 @@
             display: -webkit-box;
             -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
+        }
+
+        .changelog.expanded {
+            max-height: 500px;
+            overflow-y: auto;
+            display: block;
+            -webkit-line-clamp: unset;
         }
 
         .changelog-toggle {
@@ -504,8 +513,12 @@
             cursor: pointer;
             text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
             opacity: 0.6;
-            padding: 2px 0;
+            padding: 5px 0;
+            margin-top: 5px;
             transition: opacity 0.3s ease;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         .changelog-toggle:hover {
@@ -1132,8 +1145,17 @@
             // Changelog toggle
             document.getElementById('changelogToggle').addEventListener('click', function() {
                 const changelog = document.getElementById('changelog');
-                const isCollapsed = changelog.classList.toggle('collapsed');
-                this.textContent = isCollapsed ? t.showMore : t.showLess;
+                const isCollapsed = changelog.classList.contains('collapsed');
+                
+                if (isCollapsed) {
+                    changelog.classList.remove('collapsed');
+                    changelog.classList.add('expanded');
+                    this.textContent = t.showLess;
+                } else {
+                    changelog.classList.add('collapsed');
+                    changelog.classList.remove('expanded');
+                    this.textContent = t.showMore;
+                }
             });
             
             // Navigation functionality
