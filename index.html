@@ -963,8 +963,8 @@
                     <button class="changelog-toggle" id="changelogToggle" style="display:none"></button>
                 </div>
                 <div class="download-buttons">
-                    <a href="https://drive.google.com/file/d/1ZpL_5fFfa3YACaTqq_VWj6bnE9NYIn7H/view?usp=sharing" class="download-button" id="mirror1">Google Drive</a>
-                    <a href="https://www.dropbox.com/scl/fi/q0tjj0kvs4oiuwk4q7tae/setup-26.3.exe?rlkey=jjeg5762gc53xki4sv3uzzkye&st=f1eyykaz&dl=0" class="download-button" id="mirror2">Dropbox</a>
+                    <a href="https://drive.google.com/file/d/1Q3Qh7-mIMuwPasPIDfAObXOp2Vn4nfXC/view?usp=sharing" class="download-button" id="mirror1">Google Drive</a>
+                    <a href="https://www.dropbox.com/scl/fi/rfgtqh6oyr5utp3vv5l8c/setup-26.4.exe?rlkey=0l73719rnukeap4zb5gc48r10&st=y74fgqqb&dl=0" class="download-button" id="mirror2">Dropbox</a>
                 </div>
                 <div class="countdown-title">COMING SOON</div>
                 <div class="countdown-timer" id="countdownTimer">00:00:00:00</div>
@@ -1127,12 +1127,13 @@
                     if (data.changelog) {
                         const changelog = document.getElementById('changelog');
                         const toggle = document.getElementById('changelogToggle');
-                        changelog.textContent = data.changelog;
+                        const changelogText = typeof data.changelog === 'object' ? data.changelog[userLang] || data.changelog.en : data.changelog;
+                        changelog.textContent = changelogText;
                         
                         // Check if content has more than 3 lines
                         setTimeout(() => {
                             // Count number of lines by splitting on newlines
-                            const lines = data.changelog.split('\n').length;
+                            const lines = changelogText.split('\n').length;
                             
                             // Show button if more than 3 lines
                             if (lines > 3 || changelog.scrollHeight > changelog.clientHeight + 5) {
