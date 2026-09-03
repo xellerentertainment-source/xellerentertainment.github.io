@@ -1,8 +1,8 @@
 {
-  "version": "26.4",
+  "version": "26.5",
   "download_url": "https://xellerentertainment-source.github.io/",
   "changelog": {
-    "ru": "1. Исправлен баг, где сцена после титров не происходила.\n2. Исправлен баг, где 4-я мини-игра не происходила.\n3. Исправлено поведение чит кода на двери.\n4. Исправлен баг с дублированием звука закрытия планшета.\n5. Исправлен баг, где персонаж 6-й ночи вызывал звук у окна больше одного раза.\n6. Исправлен баг, где шумный персонаж мог появится после отключения энергии.\n7. Исправлен баг, где трата энергии персонажем с оружием игнорировала чит код на бесконечную энергию.\n8. Ослаблен ИИ персонажа с оружием.\n9. Переименовано достижение за хорошую концовку из-за длины предыдущего.\n10. Удалён Витябрин.\nИ множество других мелких исправлений.",
-    "en": "1. Fixed a bug where the scene after credits did not play.\n2. Fixed a bug where minigame 4 did not play.\n3. Fixed cheat code behavior on the door.\n4. Fixed a bug with duplicated tablet closing sound.\n5. Fixed a bug where the Night 6 character triggered the window sound more than once.\n6. Fixed a bug where the noisy character could appear after a power outage.\n7. Fixed a bug where the armed character's energy drain ignored the infinite energy cheat code.\n8. Weakened AI of the armed character.\n9. Renamed the good ending achievement due to the previous name being too long.\n10. Removed Vityabrine.\nAnd many other minor fixes."
+    "ru": "1. Исправлен баг, где персонажи не передвигались.\n2. Исправлен баг со слишком быстрым пропуском интро.\n3. Удалён неиспользуемый контент.\n4. Удалён Витябрин.\nИ множество других мелких исправлений.",
+    "en": "1. Fixed a bug where characters did not move.\n2. Fixed a bug with too fast intro skipping.\n3. Removed unused content.\n4. Removed Vityabrine.\nAnd many other minor fixes."
   }
 }
