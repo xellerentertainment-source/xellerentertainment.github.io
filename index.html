@@ -55,6 +55,41 @@
             object-fit: contain;
         }
 
+        .background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            z-index: 1;
+        }
+
+        .background.no-logo::before {
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 45%, rgba(0, 0, 0, 0.85) 60%, rgba(0, 0, 0, 0) 85%);
+            opacity: 1;
+        }
+
+        .background::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                linear-gradient(rgba(168, 85, 247, 0.12) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(168, 85, 247, 0.12) 1px, transparent 1px),
+                linear-gradient(135deg, #090010 0%, #180025 50%, #2a0038 100%);
+            background-size: 40px 40px, 40px 40px, 100% 100%;
+            mix-blend-mode: screen;
+            pointer-events: none;
+            z-index: 2;
+        }
+
         .logo {
             margin-top: 20px;
             max-width: 621.5px;
@@ -230,12 +265,10 @@
         .album-cover-link {
             display: block;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
         }
 
         .album-cover-link:hover {
             transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
         }
 
         .album-cover {
@@ -251,6 +284,30 @@
             text-align: center;
             text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
             color: white;
+        }
+
+        .album-item:nth-child(1) .album-title {
+            text-shadow: 0 0 10px rgba(200, 0, 255, 0.8), 0 0 30px rgba(200, 0, 255, 0.5), 0 0 60px rgba(200, 0, 255, 0.3);
+        }
+
+        .album-item:nth-child(2) .album-title {
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.8), 0 0 30px rgba(255, 0, 0, 0.5), 0 0 60px rgba(255, 0, 0, 0.3);
+        }
+
+        .album-item:nth-child(1) .album-cover-link {
+            box-shadow: 0 0 10px rgba(200, 0, 255, 0.25);
+        }
+
+        .album-item:nth-child(1) .album-cover-link:hover {
+            box-shadow: 0 0 20px rgba(200, 0, 255, 0.3), 0 0 35px rgba(200, 0, 255, 0.12);
+        }
+
+        .album-item:nth-child(2) .album-cover-link {
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.25);
+        }
+
+        .album-item:nth-child(2) .album-cover-link:hover {
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.3), 0 0 35px rgba(255, 0, 0, 0.12);
         }
 
         .coming-soon-album {
@@ -277,10 +334,20 @@
             border: 1px solid rgba(255, 255, 255, 0.3);
         }
 
+        img {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        button, .download-button, .custom-button {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
         /* Custom Button Style */
         .custom-button {
             font-family: 'OCR A Extended', monospace;
-            background-color: rgba(0, 0, 0, 0.7);
+            background-color: rgba(0, 0, 0, 0.2);
             color: white;
             border: 1px solid white;
             padding: 12px 24px;
@@ -394,7 +461,7 @@
 
         .download-button {
             font-family: 'OCR A Extended', monospace;
-            background-color: rgba(0, 0, 0, 0.7);
+            background-color: rgba(0, 0, 0, 0.2);
             color: white;
             border: 2px solid white;
             padding: 20px 40px;
@@ -614,6 +681,16 @@
             max-width: 100%;
             max-height: 90vh;
             object-fit: contain;
+            transform-origin: 0 0;
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+            touch-action: none;
+        }
+
+        #modalImage.zoomed {
+            cursor: grabbing;
         }
 
         .close-button {
@@ -644,6 +721,14 @@
                 padding-top: 60px;
                 overflow: hidden;
             }
+
+            .background-image {
+                transform: scale(1.5);
+            }
+
+            .background.no-logo::before {
+                background: radial-gradient(ellipse at center, rgba(0, 0, 0, 1) 62%, rgba(0, 0, 0, 0.9) 75%, rgba(0, 0, 0, 0) 98%);
+            }
             
             .logo {
                 margin-top: 25px;
@@ -657,10 +742,8 @@
                 top: 0;
                 transform: none;
                 width: 100%;
-                background-color: rgba(0, 0, 0, 0.95);
                 padding: 10px 0;
                 z-index: 10000;
-                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
             }
             
             .navigation ul {
@@ -675,6 +758,13 @@
             .navigation a {
                 font-size: 14px;
                 padding: 8px 12px;
+            }
+
+            .navigation a.active:before {
+                left: 50%;
+                top: auto;
+                bottom: -12px;
+                transform: translateX(-50%) rotate(-90deg);
             }
             
             .teaser-button-container {
@@ -692,11 +782,15 @@
                 grid-template-columns: repeat(2, 1fr);
                 gap: 10px;
                 padding: 10px;
-                margin-top: 20px;
             }
 
             #teasers {
-                max-height: calc(100vh - 60px);
+                top: 60px;
+                height: calc(100vh - 60px);
+            }
+
+            #teasers.active {
+                padding-top: 0;
             }
 
             #download {
@@ -893,7 +987,7 @@
 
     <!-- Background elements -->
     <div class="background">
-        <img src="2years.jpg" class="background-image" alt="Background">
+        <img src="bg.jpg" class="background-image" alt="Background">
     </div>
     <div id="overlay"></div>
     <img src="sitelogo.png" class="logo" alt="Xeller ENTERTAINMENT">
@@ -945,8 +1039,10 @@
                     </a>
                     <div class="album-title">Original Soundtrack - Volume 1</div>
                 </div>
-                <div class="coming-soon-album">
-                    <div class="coming-soon-cover">COMING SOON</div>
+                <div class="album-item">
+                    <a href="https://band.link/bhb7k" target="_blank" rel="noopener noreferrer" class="album-cover-link">
+                        <img src="fnavost2.jpg" alt="Original Soundtrack - Volume 2" class="album-cover">
+                    </a>
                     <div class="album-title">Original Soundtrack - Volume 2</div>
                 </div>
             </div>
@@ -1096,12 +1192,11 @@
                 document.querySelector('.countdown-labels').textContent = t.timeLabels;
                 
                 // Music page
-                const volumeOneTitle = document.querySelector('.album-item .album-title');
-                const volumeTwoTitle = document.querySelector('.coming-soon-album .album-title');
-                const comingSoonCover = document.querySelector('.coming-soon-cover');
-                if (volumeOneTitle) volumeOneTitle.textContent = t.volumeOne;
-                if (volumeTwoTitle) volumeTwoTitle.textContent = t.volumeTwo;
-                if (comingSoonCover) comingSoonCover.textContent = t.comingSoon;
+                const albumTitles = document.querySelectorAll('.album-item .album-title');
+                if (albumTitles.length >= 2) {
+                    albumTitles[0].textContent = t.volumeOne;
+                    albumTitles[1].textContent = t.volumeTwo;
+                }
                 
                 // Download page
                 document.getElementById('downloadSubtitle').textContent = t.pcRelease;
@@ -1205,11 +1300,7 @@
             // Initially hide the modals
             videoModal.style.display = 'none';
             trailerModal.style.display = 'none';
-            
-            // Show address modal by default
-            addressModal.style.display = 'flex';
-            createAddressIframe();
-            watchAddressButton.textContent = t.closeAddress;
+            addressModal.style.display = 'none';
             
             // Function to create a new YouTube iframe for teaser
             function createVideoIframe() {
@@ -1375,19 +1466,144 @@
                 item.addEventListener('click', function() {
                     const fullImageSrc = this.getAttribute('data-full');
                     modalImage.src = fullImageSrc;
+                    resetImageZoom();
                     imageModal.style.display = 'flex';
                 });
             });
             
             // Close image modal
+            function resetImageZoom() {
+                imgScale = 1;
+                imgTx = 0;
+                imgTy = 0;
+                modalImage.style.transition = 'transform 0.2s ease';
+                modalImage.style.transform = '';
+                modalImage.classList.remove('zoomed');
+            }
+
+            function applyImgTransform() {
+                modalImage.style.transform = `translate(${imgTx}px, ${imgTy}px) scale(${imgScale})`;
+            }
+
+            function zoomAt(vx, vy, factor, animate) {
+                const newScale = Math.min(6, Math.max(1, imgScale * factor));
+                if (newScale === imgScale) return;
+                if (newScale <= 1) {
+                    imgScale = 1;
+                    imgTx = 0;
+                    imgTy = 0;
+                } else {
+                    const worldX = (vx - imgBaseX - imgTx) / imgScale;
+                    const worldY = (vy - imgBaseY - imgTy) / imgScale;
+                    imgScale = newScale;
+                    imgTx = vx - imgBaseX - worldX * imgScale;
+                    imgTy = vy - imgBaseY - worldY * imgScale;
+                }
+                modalImage.style.transition = animate ? 'transform 0.18s ease' : 'none';
+                applyImgTransform();
+                modalImage.classList.toggle('zoomed', imgScale > 1);
+            }
+
+            let imgBaseX = 0;
+            let imgBaseY = 0;
+            function updateImgBase() {
+                const r = modalImage.getBoundingClientRect();
+                imgBaseX = r.left - imgTx;
+                imgBaseY = r.top - imgTy;
+            }
+
+            let imgScale = 1;
+            let imgTx = 0;
+            let imgTy = 0;
+            let activePointers = new Map();
+            let dragState = null;
+            let pinchState = null;
+            let lastDragMoved = false;
+
+            modalImage.addEventListener('wheel', function(e) {
+                e.preventDefault();
+                zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.15 : 1 / 1.15, true);
+            }, { passive: false });
+
+            modalImage.addEventListener('pointerdown', function(e) {
+                modalImage.style.transition = 'none';
+                modalImage.setPointerCapture(e.pointerId);
+                activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                if (activePointers.size === 1) {
+                    dragState = { id: e.pointerId, x: e.clientX, y: e.clientY, tx: imgTx, ty: imgTy };
+                    lastDragMoved = false;
+                } else if (activePointers.size === 2) {
+                    dragState = null;
+                    const pts = [...activePointers.values()];
+                    pinchState = {
+                        dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+                        scale: imgScale
+                    };
+                }
+            });
+            modalImage.addEventListener('load', updateImgBase);
+            window.addEventListener('resize', function() {
+                modalImage.style.transition = 'none';
+                updateImgBase();
+            });
+
+            modalImage.addEventListener('pointermove', function(e) {
+                if (!activePointers.has(e.pointerId)) return;
+                if (activePointers.size === 2 && pinchState) {
+                    activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+                    const pts = [...activePointers.values()];
+                    const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+                    const midX = (pts[0].x + pts[1].x) / 2;
+                    const midY = (pts[0].y + pts[1].y) / 2;
+                    zoomAt(midX, midY, (pinchState.scale * (dist / pinchState.dist)) / imgScale, false);
+                } else if (dragState && e.pointerId === dragState.id) {
+                    const dx = e.clientX - dragState.x;
+                    const dy = e.clientY - dragState.y;
+                    if (Math.abs(dx) + Math.abs(dy) > 5) lastDragMoved = true;
+                    if (imgScale > 1) {
+                        imgTx = dragState.tx + dx;
+                        imgTy = dragState.ty + dy;
+                        applyImgTransform();
+                    }
+                }
+            });
+
+            function endImagePointer(e) {
+                if (!activePointers.has(e.pointerId)) return;
+                if (activePointers.size === 1 && dragState && e.pointerId === dragState.id) {
+                    // Handled below after deletion
+                }
+                activePointers.delete(e.pointerId);
+                if (activePointers.size < 2) pinchState = null;
+                if (activePointers.size === 0) {
+                    dragState = null;
+                }
+            }
+            modalImage.addEventListener('pointerup', endImagePointer);
+            modalImage.addEventListener('pointercancel', endImagePointer);
+
+            modalImage.addEventListener('click', function(e) {
+                if (lastDragMoved) {
+                    return;
+                }
+                if (imgScale > 1) {
+                    resetImageZoom();
+                } else {
+                    zoomAt(e.clientX, e.clientY, 2.5, true);
+                }
+            });
+
+            // Close image modal (reset zoom)
             closeImageButton.addEventListener('click', function() {
                 imageModal.style.display = 'none';
+                resetImageZoom();
             });
             
             // Close image modal on background click
             imageModal.addEventListener('click', function(e) {
                 if (e.target === imageModal) {
                     imageModal.style.display = 'none';
+                    resetImageZoom();
                 }
             });
             
@@ -1473,30 +1689,16 @@
                     navLinks.forEach(l => l.classList.remove('active'));
                     this.classList.add('active');
                     
-                    // Show/hide background and logo with fade effect
-                    if (targetPageId === 'home') {
-                        // Clear any existing transitions
-                        logo.style.transition = 'opacity 0.5s ease';
-                        background.style.transition = 'opacity 0.5s ease';
+                    // Show/hide logo with fade effect (background stays visible on all pages)
+                    background.classList.toggle('no-logo', targetPageId !== 'home');
+                    if (targetPageId === 'home' || !window.matchMedia('(max-width: 768px)').matches) {
                         logo.classList.remove('hidden');
-                        background.style.display = 'block';
-                        // Ensure visibility
-                        requestAnimationFrame(() => {
-                            logo.style.opacity = '1';
-                            background.style.opacity = '1';
-                        });
+                        logo.style.transition = 'opacity 0.5s ease';
+                        logo.style.opacity = '1';
                     } else {
                         logo.style.transition = 'opacity 0.5s ease';
-                        background.style.transition = 'opacity 0.5s ease';
                         logo.style.opacity = '0';
-                        background.style.opacity = '0';
-                        activeTransitionTimeout = setTimeout(() => {
-                            if (!document.getElementById('home').classList.contains('active')) {
-                                logo.classList.add('hidden');
-                                background.style.display = 'none';
-                            }
-                            activeTransitionTimeout = null;
-                        }, 550);
+                        logo.classList.add('hidden');
                     }
                     
                     // If navigating away from home, close videos if open
@@ -1623,6 +1825,7 @@
             // Function to apply color adjustments
             function applyColorAdjustments() {
                 const bgImage = document.querySelector('.background-image');
+                if (!bgImage) return;
                 const logo = document.querySelector('.logo');
 
                 const img = new Image();
@@ -1636,11 +1839,12 @@
                         document.body.style.backgroundColor = `rgb(${edgeAvgColor.r}, ${edgeAvgColor.g}, ${edgeAvgColor.b})`;
                         document.querySelector('.background').style.backgroundColor = `rgb(${edgeAvgColor.r}, ${edgeAvgColor.g}, ${edgeAvgColor.b})`;
 
-                        // Use full image sampling for logo hue-shift
-                        const fullAvgColor = getAverageColor(img);
-                        const hsl = rgbToHsl(fullAvgColor.r, fullAvgColor.g, fullAvgColor.b);
-                        const hueRotation = hsl.h - 300;
-                        logo.style.filter = `hue-rotate(${hueRotation}deg)`;
+                        // TODO: Logo coloring logic temporarily disabled
+                        // Uses full image sampling for logo hue-shift
+                        // const fullAvgColor = getAverageColor(img);
+                        // const hsl = rgbToHsl(fullAvgColor.r, fullAvgColor.g, fullAvgColor.b);
+                        // const hueRotation = hsl.h - 300;
+                        // logo.style.filter = `hue-rotate(${hueRotation}deg)`;
                         
                         console.log('Color adjustments applied:', {
                             edgeAvgColor,
